@@ -1,0 +1,195 @@
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 1024px) {
+    .hero__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .hero__left {
+        display: none;
+    }
+
+    .products__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-featured {
+        min-height: 350px;
+    }
+
+    .footer__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+
+    /* Matcha sequence adjustments */
+    .matcha-seq__container {
+        width: clamp(280px, 40vw, 420px);
+        height: clamp(280px, 40vw, 420px);
+    }
+
+    .hero-scroll-wrapper {
+        height: 320vh;
+    }
+}
+
+@media (max-width: 768px) {
+    .header__nav {
+        display: none;
+    }
+
+    .header__utils .signin-link {
+        display: none;
+    }
+
+    .header__menu-toggle {
+        display: flex;
+    }
+
+    .hero__grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 60px 0 80px;
+    }
+
+    .hero__right {
+        align-items: center;
+    }
+
+    .hero__image {
+        width: 280px;
+        height: 280px;
+    }
+
+    .starter__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .benefits__top {
+        grid-template-columns: 1fr;
+    }
+
+    .benefits__tiles {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .benefits__columns {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .products__row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .essentials__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-cta__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-cta__image {
+        display: none;
+    }
+
+    .footer__grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .footer__bottom {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    /* Matcha sequence adjustments */
+    .matcha-seq__container {
+        width: 280px;
+        height: 280px;
+    }
+
+    .hero-scroll-wrapper {
+        height: 280vh;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero__headline {
+        font-size: 2rem;
+    }
+
+    .hero__image {
+        width: 220px;
+        height: 220px;
+    }
+
+    .section-title {
+        font-size: 1.75rem;
+    }
+
+    .products__row {
+        grid-template-columns: 1fr;
+    }
+
+    .benefits__tiles {
+        grid-template-columns: 1fr;
+    }
+
+    /* Matcha sequence adjustments */
+    .matcha-seq__container {
+        width: 240px;
+        height: 240px;
+    }
+
+    .hero-scroll-wrapper {
+        height: 250vh;
+    }
+}
+
+/* ---------- Mobile Nav Overlay ---------- */
+.mobile-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(11, 26, 18, 0.97);
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-med);
+}
+
+.mobile-nav.open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.mobile-nav a {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    color: var(--color-white);
+    transition: color var(--transition-fast);
+}
+
+.mobile-nav a:hover {
+    color: var(--color-lime);
+}
+
+.mobile-nav__close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: none;
+    color: var(--color-white);
+    font-size: 2rem;
+    cursor: pointer;
+}

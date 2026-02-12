@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "canvas": "^3.2.1"
+  },
+  "dependencies": {
+    "@studio-freight/lenis": "^1.0.42",
+    "gsap": "^3.14.2"
+  }
+}

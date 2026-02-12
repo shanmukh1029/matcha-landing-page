@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATON — Premium Japanese Matcha | Best Matcha in Town</title>
+  <meta name="description"
+    content="Discover MATON's premium Japanese matcha. Crafted with purity, tradition, and calm luxury. Ceremonial grade matcha, starter kits, and artisan accessories." />
+  <meta name="keywords" content="matcha, japanese matcha, ceremonial grade, matcha powder, green tea, wellness" />
+  <meta property="og:title" content="MATON — Premium Japanese Matcha" />
+  <meta property="og:description" content="Best Matcha in Town. Crafted with purity and tradition." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css?v=mobile" />
+  <style>
+    /* Mobile Hero Layout Fix - Injected */
+    @media (max-width: 768px) {
+      .hero-sticky-container {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100vh !important;
+        /* DEBUG */
+      }
+
+      .matcha-seq-fs__container {
+        position: relative !important;
+        width: 100% !important;
+        height: 45vh !important;
+        opacity: 1 !important;
+        flex-shrink: 0 !important;
+        order: 1 !important;
+      }
+
+      .hero-content-overlay {
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: 55vh !important;
+        background: var(--color-dark-green) !important;
+        order: 2 !important;
+        pointer-events: auto !important;
+      }
+
+      .hero-overlay__grid {
+        flex-direction: column !important;
+        justify-content: center !important;
+        text-align: center !important;
+        padding-top: 0 !important;
+        height: 100% !important;
+      }
+
+      .hero-overlay__left {
+        align-items: center !important;
+        margin-bottom: 0 !important;
+        max-width: 100% !important;
+        padding: 0 20px !important;
+        gap: 20px !important;
+      }
+
+      .hero__headline--japanese {
+        font-size: 3rem !important;
+      }
+
+      .hero-overlay__right {
+        display: none !important;
+      }
+    }
+  </style>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍵</text></svg>" />
+</head>
+
+<body>
+
+  <!-- ========================================
+       1. HEADER / NAV
+       ======================================== -->
+  <header class="header" id="header">
+    <div class="container container--wide">
+      <div class="header__inner">
+        <a href="#" class="header__logo" id="logo">MATON</a>
+
+        <nav class="header__nav" id="main-nav">
+          <a href="#hero" class="active">Home</a>
+          <a href="#products">Products</a>
+          <a href="#benefits">Testimonial</a>
+        </nav>
+
+        <div class="header__utils">
+          <a href="#" class="signin-link" id="sign-in">Sign In</a>
+          <a href="#" class="header__cart" id="cart-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="header__cart-badge">2</span>
+          </a>
+          <button class="header__menu-toggle" id="menu-toggle" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-nav" id="mobile-nav">
+    <button class="mobile-nav__close" id="mobile-nav-close" aria-label="Close menu">✕</button>
+    <a href="#hero">Home</a>
+    <a href="#products">Products</a>
+    <a href="#benefits">Testimonial</a>
+    <a href="#">Sign In</a>
+  </div>
+
+  <!-- ========================================
+       2. HERO SECTION (Scroll-Pinned)
+       ======================================== -->
+  <!-- ========================================
+       2. HERO SECTION (Scroll-Pinned Full Screen)
+       ======================================== -->
+  <div class="hero-scroll-wrapper" id="hero-scroll-wrapper">
+    <div class="hero-sticky-container">
+
+      <!-- Full-screen Canvas Background -->
+      <div class="matcha-seq-fs__container" id="matcha-sequence-fs">
+        <canvas id="matcha-canvas-fs"></canvas>
+        <div class="matcha-seq__loading" id="matcha-loading">
+          <div class="matcha-seq__loading-inner">
+            <div class="matcha-seq__loading-text">Preparing your ceremony</div>
+            <div class="matcha-seq__progress-track">
+              <div class="matcha-seq__progress-bar" id="matcha-progress-bar"></div>
+            </div>
+            <div class="matcha-seq__loading-percent" id="matcha-loading-percent">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Content Overlay -->
+      <section class="hero-content-overlay" id="hero">
+        <div class="container container--wide h-100">
+          <div class="hero-overlay__grid">
+
+            <!-- Left Column: Text -->
+            <div class="hero-overlay__left reveal-left">
+              <h1 class="hero__headline--japanese">最高のお茶</h1>
+              <p class="hero__subtext">Pure, ceremonial grade matcha sourced from the misty highlands of Uji. A daily
+                ritual for clarity and calm.</p>
+              <a href="#" class="btn btn--lime btn--lg hero__add-btn">
+                Add to Cart
+                <span class="arrow">→</span>
+              </a>
+            </div>
+
+            <!-- Right Column: Scroll Arrow -->
+            <div class="hero-overlay__right reveal-right">
+              <div class="scroll-arrow-container" id="scroll-arrow-btn">
+                <img src="assets/scroll-arrow.png" alt="Scroll down" class="scroll-arrow-img"
+                  onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTEyIDV2MTRNMTkgMTdsLTcgNy03LTciIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==';" />
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ========================================
+       3. STARTER KIT SECTION
+       ======================================== -->
+  <section class="starter-section" id="starter">
+    <div class="container">
+      <div class="starter__grid">
+
+        <div class="starter__image-wrap reveal-left">
+          <img src="assets/starter-kit.png"
+            alt="Matcha starter kit with ceramic mug, bamboo whisk, and matcha powder" />
+          <div class="starter__price">$25<span>Starter Kit</span></div>
+          <div class="starter__callout">
+            <div class="starter__callout-dot"></div>
+          </div>
+          <div class="starter__callout">
+            <div class="starter__callout-dot"></div>
+            <span class="starter__callout-label">Ceramic Mug</span>
+          </div>
+          <div class="starter__callout">
+            <div class="starter__callout-dot"></div>
+            <span class="starter__callout-label">Bamboo Whisk</span>
+          </div>
+          <div class="starter__callout">
+            <div class="starter__callout-dot"></div>
+            <span class="starter__callout-label">Matcha Powder</span>
+          </div>
+        </div>
+
+        <div class="starter__content reveal-right">
+          <span class="section-label">Starter Kit</span>
+          <h2 class="section-title">Everything You Need<br />to Get Started</h2>
+          <p class="section-desc">Our curated starter kit includes premium tools handpicked to deliver an authentic
+            matcha experience from day one. Each item is crafted for durability and beauty.</p>
+          <div class="starter__items stagger-children">
+            <div class="starter__item">
+              <div class="starter__item-icon">🍵</div>
+              <div class="starter__item-info">
+                <h4>Ceramic Matcha Bowl</h4>
+                <p>Hand-glazed, wide-brim design for perfect whisking</p>
+              </div>
+            </div>
+            <div class="starter__item">
+              <div class="starter__item-icon">🎋</div>
+              <div class="starter__item-info">
+                <h4>Bamboo Chasen Whisk</h4>
+                <p>100-prong whisk for silky, frothy matcha every time</p>
+              </div>
+            </div>
+            <div class="starter__item">
+              <div class="starter__item-icon">🍃</div>
+              <div class="starter__item-info">
+                <h4>Ceremonial Grade Powder</h4>
+                <p>30g of stone-ground matcha from Uji, Kyoto</p>
+              </div>
+            </div>
+            <div class="starter__item">
+              <div class="starter__item-icon">🥄</div>
+              <div class="starter__item-info">
+                <h4>Bamboo Scoop (Chashaku)</h4>
+                <p>Traditional measuring scoop for the perfect serving</p>
+              </div>
+            </div>
+          </div>
+          <a href="#products" class="btn btn--dark btn--lg" id="starter-cta"
+            style="margin-top: 16px; align-self: flex-start;">
+            Get Your Kit
+            <span class="arrow">→</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       4. BENEFITS / LIFESTYLE
+       ======================================== -->
+  <section class="benefits" id="benefits">
+    <div class="container">
+
+      <div class="benefits__top">
+        <div class="benefits__text reveal-left">
+          <span class="section-label">Wellness</span>
+          <h2 class="section-title">Experience Wellness<br />with Every Sip</h2>
+          <p class="section-desc">Matcha isn't just a beverage — it's a ritual. Packed with antioxidants, amino acids,
+            and natural energy, every cup brings you closer to balance.</p>
+        </div>
+        <div class="benefits__tiles reveal-right stagger-children">
+          <div class="benefits__tile">
+            <img src="assets/lifestyle-antioxidant.png" alt="Matcha latte held in hands, warm morning light" />
+            <span class="benefits__tile-label">🛡️ Anti Oxidant</span>
+          </div>
+          <div class="benefits__tile">
+            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&h=600&fit=crop&q=80"
+              alt="Peaceful zen matcha moment" />
+            <span class="benefits__tile-label">🧘 Relax & Focus</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="benefits__columns stagger-children reveal">
+        <div class="benefits__col">
+          <div class="benefits__icon">🎨</div>
+          <h4>Rich Flavor & Vibrant Color</h4>
+          <p>Our matcha delivers a naturally sweet umami flavor with a luminous emerald hue — a sign of true quality.
+          </p>
+        </div>
+        <div class="benefits__col">
+          <div class="benefits__icon">🏯</div>
+          <h4>Authentic Japanese Matcha</h4>
+          <p>Sourced directly from family-owned farms in Uji, Kyoto — the birthplace of Japanese matcha tradition.</p>
+        </div>
+        <div class="benefits__col">
+          <div class="benefits__icon">🌱</div>
+          <h4>Health & Sustainability</h4>
+          <p>Organic, shade-grown, and sustainably harvested. Every purchase supports regenerative farming practices.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================
+       5. PRODUCT COLLECTION
+       ======================================== -->
+  <section class="products" id="products">
+    <div class="container">
+
+      <div class="products__header reveal">
+        <span class="section-label" style="justify-content: center;">Collection</span>
+        <h2 class="section-title">Discover the World<br />of Matcha</h2>
+      </div>
+
+      <div class="products__grid">
+        <!-- Left stack -->
+        <div class="products__stack stagger-children reveal-left">
+          <div class="product-card" id="product-culinary">
+            <div class="product-card__img">
+              <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=200&h=200&fit=crop&q=80"
+                alt="Culinary grade matcha" />
+            </div>
+            <div class="product-card__info">
+              <h4>Culinary Grade Matcha</h4>
+              <p>Perfect for lattes, baking & smoothies</p>
+            </div>
+            <span class="product-card__price">$18</span>
+          </div>
+          <div class="product-card" id="product-organic">
+            <div class="product-card__img">
+              <img src="https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=200&h=200&fit=crop&q=80"
+                alt="Organic daily matcha" />
+            </div>
+            <div class="product-card__info">
+              <h4>Organic Daily Matcha</h4>
+              <p>Everyday premium for your morning ritual</p>
+            </div>
+            <span class="product-card__price">$24</span>
+          </div>
+          <div class="product-card" id="product-premium">
+            <div class="product-card__img">
+              <img src="https://images.unsplash.com/photo-1582793988951-9aed5509eb97?w=200&h=200&fit=crop&q=80"
+                alt="Premium reserve matcha" />
+            </div>
+            <div class="product-card__info">
+              <h4>Premium Reserve</h4>
+              <p>Single-origin, first harvest spring flush</p>
+            </div>
+            <span class="product-card__price">$36</span>
+          </div>
+        </div>
+
+        <!-- Right featured -->
+        <div class="product-featured reveal-right" id="product-ceremonial">
+          <div class="product-featured__content">
+            <span class="product-featured__badge">★ Top Rated</span>
+            <h3>Ceremonial Grade<br />Matcha</h3>
+            <p>The finest stone-ground tencha leaves from shaded Uji gardens. Reserved for traditional tea ceremony.</p>
+            <div class="product-featured__price">$42 <span>/ 30g</span></div>
+            <a href="#" class="btn btn--lime" style="margin-top: 20px;" id="buy-ceremonial">Add to Cart</a>
+          </div>
+          <div class="product-featured__image">
+            <img src="assets/hero-matcha-bowl.png" alt="Ceremonial grade matcha in bowl" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Product row -->
+      <div class="products__row stagger-children reveal">
+        <div class="product-mini" id="product-whisk">
+          <div class="product-mini__img">
+            <img src="https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=400&h=400&fit=crop&q=80"
+              alt="Bamboo matcha whisk" />
+          </div>
+          <h4>Bamboo Whisk</h4>
+          <p>100-prong chasen</p>
+          <span class="product-mini__price">$16</span>
+        </div>
+        <div class="product-mini" id="product-mug">
+          <div class="product-mini__img">
+            <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=400&h=400&fit=crop&q=80"
+              alt="Ceramic matcha mug" />
+          </div>
+          <h4>Ceramic Mug</h4>
+          <p>Hand-glazed ceramic</p>
+          <span class="product-mini__price">$22</span>
+        </div>
+        <div class="product-mini" id="product-teapot">
+          <div class="product-mini__img">
+            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&h=400&fit=crop&q=80"
+              alt="Japanese tea pot" />
+          </div>
+          <h4>Tea Pot</h4>
+          <p>Classic kyusu style</p>
+          <span class="product-mini__price">$38</span>
+        </div>
+      </div>
+
+      <div class="products__cta reveal">
+        <a href="#" class="btn btn--dark btn--lg" id="explore-all-cta">
+          Explore All Products
+          <span class="arrow">→</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================
+       6. ESSENTIALS / PAIRING
+       ======================================== -->
+  <section class="essentials" id="essentials">
+    <div class="container">
+
+      <div class="essentials__header reveal">
+        <span class="section-label" style="justify-content: center;">Pairing</span>
+        <h2 class="section-title">Matcha Pairing<br />Essentials</h2>
+      </div>
+
+      <div class="essentials__grid stagger-children reveal">
+        <div class="essential-card" id="product-latte-mix">
+          <div class="essential-card__img">
+            <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=800&h=600&fit=crop&q=80"
+              alt="Matcha latte being prepared" />
+          </div>
+          <div class="essential-card__body">
+            <div>
+              <h3>Matcha Latte Mix</h3>
+              <p>Pre-blended with oat milk powder</p>
+            </div>
+            <span class="essential-card__price">$19</span>
+          </div>
+        </div>
+        <div class="essential-card" id="product-cake-powder">
+          <div class="essential-card__img">
+            <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800&h=600&fit=crop&q=80"
+              alt="Matcha cake powder for baking" />
+          </div>
+          <div class="essential-card__body">
+            <div>
+              <h3>Matcha Cake Powder</h3>
+              <p>Culinary blend for baking perfection</p>
+            </div>
+            <span class="essential-card__price">$15</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================
+       7. FOOTER CTA + FOOTER
+       ======================================== -->
+  <section class="footer-cta" id="footer-cta">
+    <div class="container">
+      <div class="footer-cta__grid">
+        <div class="footer-cta__content reveal-left">
+          <h2 class="footer-cta__headline">
+            Save up to <em>50%</em> or more<br />on matcha powder
+          </h2>
+          <p class="footer-cta__desc">Subscribe to our monthly matcha box and enjoy exclusive discounts, early access to
+            new products, and free shipping on every order.</p>
+          <a href="#" class="btn btn--lime btn--lg" id="subscribe-cta">
+            Subscribe & Save
+            <span class="arrow">→</span>
+          </a>
+        </div>
+        <div class="footer-cta__image reveal-right">
+          <img src="assets/starter-kit.png" alt="Premium matcha tools and accessories" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <h3>MATON</h3>
+          <p>Crafting the world's finest matcha since 2019. From Uji, Kyoto to your cup — tradition meets modern
+            wellness.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#benefits">About</a></li>
+            <li><a href="#starter">Starter Kit</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@maton.co">hello@maton.co</a></li>
+            <li><a href="tel:+1800MATON">+1 (800) MATON</a></li>
+            <li><a href="#">Kyoto, Japan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__divider"></div>
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2026 MATON. All rights reserved. Crafted with 🍵</p>
+        <div class="footer__socials">
+          <a href="#" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+            </svg>
+          </a>
+          <a href="#" aria-label="Pinterest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================
+       JAVASCRIPT
+       ======================================== -->
+  <script>
+    // ---- Header scroll effect ----
+    const header = document.getElementById('header');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+      if (currentScroll > 60) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+      lastScroll = currentScroll;
+    }, { passive: true });
+
+    // ---- Mobile nav ----
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileNavClose = document.getElementById('mobile-nav-close');
+
+    menuToggle.addEventListener('click', () => {
+      mobileNav.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+
+    mobileNavClose.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ---- Scroll reveal animations ----
+    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger-children');
+
+    const observerOptions = {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    };
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Don't unobserve — allow re-triggering isn't needed for this design
+        }
+      });
+    }, observerOptions);
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // ---- Smooth scroll for anchor links ----
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ---- Active nav link on scroll ----
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.header__nav a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    }, { passive: true });
+
+    // ---- Parallax hero image on mouse move (subtle) ----
+    const heroImage = document.querySelector('.hero__image');
+    if (heroImage && window.matchMedia('(pointer: fine)').matches) {
+      document.addEventListener('mousemove', (e) => {
+        const xPercent = (e.clientX / window.innerWidth - 0.5) * 2;
+        const yPercent = (e.clientY / window.innerHeight - 0.5) * 2;
+        heroImage.style.transform = `translate(${xPercent * 8}px, ${yPercent * 6}px)`;
+      });
+    }
+
+    // ---- Product card hover ripple effect ----
+    document.querySelectorAll('.product-card, .product-mini').forEach(card => {
+      card.addEventListener('mouseenter', function () {
+        this.style.transition = 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)';
+      });
+    });
+
+    // ---- Counter animation for price ----
+    function animateCounter(el, target, prefix = '$') {
+      let current = 0;
+      const duration = 1200;
+      const step = target / (duration / 16);
+
+      function update() {
+        current += step;
+        if (current >= target) {
+          el.textContent = prefix + target;
+          return;
+        }
+        el.textContent = prefix + Math.floor(current);
+        requestAnimationFrame(update);
+      }
+      update();
+    }
+
+    // Observe price element for counter animation
+    const priceEl = document.querySelector('.starter__price');
+    if (priceEl) {
+      const priceObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const innerSpan = priceEl.querySelector('span');
+            const spanHTML = innerSpan ? innerSpan.outerHTML : '';
+            animateCounter(priceEl, 25);
+            // Re-add the span after animation
+            setTimeout(() => {
+              priceEl.innerHTML = '$25' + spanHTML;
+            }, 1300);
+            priceObserver.unobserve(priceEl);
+          }
+        });
+      }, { threshold: 0.5 });
+      priceObserver.observe(priceEl);
+    }
+
+    // ---- Loading animation ----
+    window.addEventListener('load', () => {
+      document.body.style.opacity = '1';
+      // Trigger hero animations on load
+      document.querySelectorAll('.hero .reveal, .hero .reveal-left, .hero .reveal-right, .hero .reveal-scale').forEach(el => {
+        el.classList.add('visible');
+      });
+    });
+  </script>
+
+  <!-- Matcha Scroll Sequence -->
+  <script src="matcha-sequence.js"></script>
+
+  <style>
+    /* Initial load fade-in */
+    body {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+  </style>
+
+</body>
+
+</html>
